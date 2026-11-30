@@ -370,6 +370,183 @@ func sortedOutput() {
 
 // Remember: Maps are excellent for lookup. Slice are useful when you need ordering. In Go, you'll often use them together.
 
+// 7. The most practical map pattern: counting frequencies
+// This is one of the best exercise for learning maps because it combines loops, conditions and map assignments.
+
+// Suppose you want to count how many times each word appears.
+func countingFrequencies() {
+	words := []string{
+		"go", "java", "go", "python", "go", "java",
+	}
+
+	counts := make(map[string]int)
+
+	for _, word := range words {
+		counts[word]++
+	}
+
+	fmt.Println(counts)
+}
+
+// The resulting counts are:
+// map[go:3 java:2 python:1]
+
+// The display order may different because map iteration order is unspecified.
+
+// Why does counts[words]++ work?
+// a. First, understand what counts is
+// counts := make(map[string]int)
+
+// This create an empty map.
+
+// Understand its data types:
+// map[string]int
+
+// part			Meaning
+// map			- Create a map
+// string		- key date type
+// int			- value date type
+
+// For example, this map can store:
+// Key(string)			Value(int)
+// "go"					3
+// "java"				2
+// "python"				1
+
+// b. Understant how to access a map values
+// Suppose you have:
+// counts := map[string]int{
+// "go": 2,
+// "java": 1,
+// }
+
+// You can access a value using its key:
+// fmt.Println(counts["go"])
+// Output: 2
+
+// Because "go" is the key, and its corresponding value is 2.
+
+// c. What happens when a key doen't exist?
+// Suppose:
+// counts := make(map[string]int)
+
+// Your map is empty.
+
+// Now execute:
+// fmt.Println(counts["go"])
+// Output: 0
+
+// Why does Go return 0?
+// Because the value type of you map is int.
+
+// Go provides a zero value when you read a missing key.
+
+// Data Type		Zero value
+// int				0
+// string			""
+// bool 			false
+// float64			0
+
+// Important: Reading a missing key doesn't insert it into the map.
+
+// d. Understant the ++ operator
+// In Go:
+// number := 5
+// number++
+
+// Now:
+// fmt.Println(numbers)
+// Output: 6
+
+// ++ means increase the value by 1.
+// It is equivalent to:
+// number = number + 1
+
+// e. Now combine both concepts
+// Let's understand:
+// counts[word]++
+
+// This combines two concepts:
+// . Accessing a map value.
+// . Increasing a value by 1.
+
+// It is eqivalent to:
+// counts[word] = counts[word] + 1
+
+// Let's assume:
+// counts := make(map[string]int)
+// word := "go"
+
+// Now Go executes:
+// counts[word]++
+
+// Step by Step:
+// Step		Go Operation			Result
+// 1		word					"go"
+// 2		counts[word]			count["go"]
+// 3		check if "go" exist		No
+// 4		Read missing key		0
+// 5		Add 1					0 + 1
+// 6		Assign the result		counts["go"] = 1
+
+// Now your map contains:
+// Key			Value
+// "go"			1
+
+// Important: The assignment creates the key in the map.
+
+// f. What if the key already exists?
+// Now, let's execute the same opeartion again.
+
+// Initially:
+// counts := map[string]int{
+//     "go": 1,
+// }
+
+// Execute:
+// counts["go"]++
+
+// Go perfroms:
+// counts["go"] = counts["go"] + 1
+
+// Step			Operation			Result
+// 1			Read counts["go"]	1
+// 2			Add 1				1 + 1
+// 3			Assign result		2
+
+// Now:
+// Key			Value
+// "go"			2
+
+// Notice that Go does not create another "go" key. It updates the existing key's value.
+
+// This pattern is useful for:
+// . Counting product categories.
+// . Counting HTTP status codes.
+// . Tracking votes.
+// . Counting words in text.
+// . Calculating how many orders belong to each customer.
+
+// Another useful pattern: group items
+// Suppose you have a list of product names, and want to count products by category.
+
+func groupItems() {
+	categories := []string{
+		"Electronics", "Books", "Electronics",
+		"Clothing", "Books", "Electronics",
+	}
+
+	counts := make(map[string]int)
+
+	for _, product := range categories {
+		counts[product]++
+	}
+
+	fmt.Println(counts)
+}
+
+// Once you understand frequency counting, you can solve many data-processing problems with maps.
+
 func main() {
 	sampleMaps()
 	otherCommonMapTypes()
@@ -389,4 +566,6 @@ func main() {
 	loopThroughOnlyKeys()
 	loopThroughOnlyValues()
 	sortedOutput()
+	countingFrequencies()
+	groupItems()
 }
