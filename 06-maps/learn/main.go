@@ -547,6 +547,34 @@ func groupItems() {
 
 // Once you understand frequency counting, you can solve many data-processing problems with maps.
 
+// 8. Maps with functions
+// Just like slices, maps can be passed to functions. The important difference is that a map value refers to shared underlaying map data, so changes
+// to entire made through a function parameter are visible to the caller.
+
+// Example: Update a user's score
+func updateScore(score map[string]int, name string, socre int) {
+	score[name] = socre
+}
+
+// The function can update exiting enteries and add new ones.
+
+// What if you assign a new map inside the function?
+// func replaceMap(m map[string]int) {
+//     m = make(map[string]int)
+//     m["Ram"] = 100
+// }
+
+// This does not replace the caller's map variable. The function's parameter now refers to a different map.
+// For most everyday functions, simply pass a map to read or modify its entries. If you need to replace the caller's map, return the new map and assign it at
+// the call site.
+// func newScores() map[string]int {
+// 	return map[string]int{"Ram": 100}
+// }
+
+// scores := newScores()
+
+// Best practice: Be clear about wheather a function reads a map, modifies it, or returns a replacement. This makes your code easier to understand and maintain.
+
 func main() {
 	sampleMaps()
 	otherCommonMapTypes()
@@ -568,4 +596,10 @@ func main() {
 	sortedOutput()
 	countingFrequencies()
 	groupItems()
+	socres := map[string]int{
+		"Ram": 70,
+	}
+
+	updateScore(socres, "Ram", 95)
+	updateScore(socres, "Sita", 88)
 }
