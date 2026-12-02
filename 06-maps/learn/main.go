@@ -575,6 +575,96 @@ func updateScore(score map[string]int, name string, socre int) {
 
 // Best practice: Be clear about wheather a function reads a map, modifies it, or returns a replacement. This makes your code easier to understand and maintain.
 
+// 9. Maps are reference-like, not ordinary independent copies
+// Consider this example:
+func mapsAreReferenceLike() {
+	original := map[string]int{
+		"Ram": 70,
+	}
+
+	other := original
+
+	other["Ram"] = 99
+
+	fmt.Println(original["Ram"]) // Output: 99
+}
+
+// Why did original change?
+// Assigning a map to another variable does not copy all its entires into an independent map. Both variables refers to the same underlaying map data.
+
+// If you want an independent copy of a  map, follow these 3 simple steps.
+func copiesEntries() {
+	// Step 1: Create your original map
+	original := map[string]int{
+		"Ram":  70,
+		"Sita": 90,
+	}
+	// This is original map.
+
+	// Step 2: Create a new empty map using make()
+	copied := make(map[string]int, len(original))
+	// Understand this:
+	// make() creates a new map.
+	// map[string]int defines the map's key and value types.
+	// len(original) gives the number of entires in the original map and provides a capacity hint.
+
+	// Now you have two separate maps.
+
+	// Step 3: Copy entires using for range
+	for key, value := range original {
+		copied[key] = value
+	}
+
+	// This loop takes every key and value from original and puts them into copied.
+
+	// Change copied map
+	copied["Ram"] = 99
+
+	// Display the original and copied map after change copied map
+	fmt.Println("Original:", original) // Output: Original: map[Ram:70 Sita:90]
+	fmt.Println("Copied:", copied)     // Output: Copied: map[Ram:99 Sita:90]
+}
+
+// Remember these 3 steps
+// 1. Create the original map.
+// 2. Create a new empty map using make().
+// 3. Use for range to copy every key and value
+
+// 10. What can be a map key?
+// Map keys must be a comparable type.
+
+// Common valid key types include:
+// . string
+// . int, int64 and other numeric types
+// . bool
+// . Pointers
+// . Arrays whose elements types are comparable
+// . Structs whoses fields are all comparable
+
+// For example:
+// users := map[int]string{
+// 	101: "Ram",
+// 	102: "Sita",
+// }
+
+// You can also use a struct as a key:
+// type Coordinate struct {
+// 	x int
+// 	y int
+// }
+
+//	locations := map[Coordinate]string{
+//		{x: 10, y: 20}: "office",
+//		{x: 30, y: 40}: "Home",
+//	}
+
+// However, slice, maps and functions cannot be map keys.
+// This is invalid:
+// Invalid: a slice is not comparable.
+// data := map[[]int]stirng{}
+
+// Practical rule: For most beginner and intermediate backend work, string and integer keys will cover the majority of your needs.
+
 func main() {
 	sampleMaps()
 	otherCommonMapTypes()
@@ -602,4 +692,6 @@ func main() {
 
 	updateScore(socres, "Ram", 95)
 	updateScore(socres, "Sita", 88)
+	mapsAreReferenceLike()
+	copiesEntries()
 }
