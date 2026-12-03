@@ -665,6 +665,111 @@ func copiesEntries() {
 
 // Practical rule: For most beginner and intermediate backend work, string and integer keys will cover the majority of your needs.
 
+// 11. Nested maps - useful, but don't overuse them
+// 11.1 What is nested map?
+// A nested map is simply a mpa inside another map.
+
+// First, remember a normal map:
+func normalMap() {
+	student := map[string]string{
+		"name": "Ram",
+		"city": "Kathmandu",
+	}
+
+	fmt.Println(student)
+
+	// Here:
+	// "name" is a key.
+	// "Ram"is a value.
+	// "city" is a key.
+	// "Kathmandu" is a value.
+
+	// Now imagine you want to store multiple students, with each student having their own information.
+	// That's where nested maps become userful!.
+}
+
+// 11.2 Nested map syntax
+// map[string]map[string]string
+
+// Let's understand it:
+// syntax				Meaning
+// map					Create a map
+// string				Outer map key type
+// map[string]string	Inner map
+// string				Inner map value type
+
+// In simple words, this means a map whose values are also maps.
+
+// For example:
+func nestedMap() {
+	students := map[string]map[string]string{
+		"student1": {
+			"name": "Ram",
+			"city": "kathmandu",
+		},
+		"Student2": {
+			"name": "Hari",
+			"city": "Lalitpur",
+		},
+	}
+
+	fmt.Println(students)
+
+	// Output:
+	// map[student1:map[city:Kathmandu name:Ram]
+	// student2:map[city:Pokhara name:Hari]]
+}
+
+// Notice the structure:
+// Outer map: students
+// student1
+// name					Ram
+// city					Kathmandu
+
+// student2
+// name					Hari
+// city					Lalitpur
+
+// 11.3 Accessing nested map values
+// How do you access Ram's city?
+// fmt.Println(students["student1"]["city"])
+// Output: Kathamandu
+
+// How does this work?
+// students["student1"]
+
+// First, access the inner map belonging to student1.
+// studnets["studnet1"]["city"]
+
+// Then, access the city value from that inner map.
+// Remember: Outer key first, inner key second.
+
+// Nested maps are useful for grouped counts or simple lookups. For richer data structures, structs are often clearer.
+
+// 12. Common mistakes and best practices
+// Common mistke									Correct approach
+// Assigning to a nil map							Initialize it with make or a map literal
+// Assuming a missing key causes an error			Use the comma-ok pattern
+// Confusing missing values with zero values		Check ok when existene matters
+// Assuming map iteration is ordered				Sort keys if you need consistent output
+// Expecting other := original to copied entries	Create a new map and copy entries
+// Assigning into an uninitialized nested map		Initialize the inner map
+// Using a slice as map key							Use a comparable type, such as string or integer
+// Accessing a map concurrenlty without protection	Use synchronization or another concurreny-safe design
+
+// A note on concurrency
+/*
+Regular Go maps are not safe for concurrent reads and writes without synchronization. If multiple goroutines access a map and at least one modifies
+it, protect access with a sync.Mutex or sync.RWMutex, or choose a design that avoids shared mutable state. You don't need to master concurrency yet,
+but remember this rule before building concurrent web services.
+*/
+
+// A note on performance
+/*Maps provide convenient lookups without needing to scan every entry. They are excellent for finding a value by key or checking membership.
+However, map iteration order is unspecified, and map operations should not be assumed to be universally faster than every alternative.
+Choose the data structure that matches the job.
+*/
+
 func main() {
 	sampleMaps()
 	otherCommonMapTypes()
@@ -694,4 +799,6 @@ func main() {
 	updateScore(socres, "Sita", 88)
 	mapsAreReferenceLike()
 	copiesEntries()
+	normalMap()
+	nestedMap()
 }
