@@ -6,87 +6,63 @@ import "fmt"
 // payments, API requests and database records.
 
 // 1. What is struct?
-// A struct is a user-defined data type that groups multiple related pieces of information into a single unit.
+// A struct is a user-defined data type that allows you to group multiple related fields into one structure.
 
-// Imagine storing a user's information. You need a name, email, age, and whether the account is active.
-// Without a struct, you might use separate variable;
+// Let's understand this with a real-world example.
+
+// Imagine you want to store infromation about an employee.
+
+// An employee has:
+// . ID
+// . Name
+// . Age
+// . Department
+// . Salary
+
+// Without structs, you might write:
 func withoutStruct() {
-	name := "Ram"
-	email := "ram@example.com"
-	age := 25
-	active := true
+	employeeID := 101
+	employeeName := "Ram"
+	employeeAge := 25
+	employeeDepartment := "IT"
+	employeeSalary := 50000.0
 
-	fmt.Println(name, email, age, active)
+	fmt.Println(employeeID, employeeName, employeeAge, employeeDepartment, employeeSalary)
 }
 
-// This works for one user, but imagine managing 100 students. Managing separate variables become difficult.
-// A struct solves this problem by grouping related infromation together.
+// This works, but imagine managining 100 employees.
+// You would need many separate variables. It become difficult to organized and manage the infromation.
 
-// A struct groups the related information together.
-type User struct {
-	Name   string
-	Email  string
-	Age    int
-	Active bool
+// A struct solves this problem by grouping related information together.
+type Employee struct {
+	ID         int
+	Name       string
+	Age        int
+	Department string
+	Salary     float64
 }
 
-func withStruct() {
-	// Now you can represent a complete user as one value.
+// Let's understand each part
+// Code				Meaning
+// type				Defines a new type
+// Employee			Name of our struct
+// struct 			Declares a struct
+// ID				A field
+// int				Field's data type
+// Name				Another field
+// string			Field's data type
 
-	var user User
+// Think of it like this:
+// Employee struct
+// ID				int
+// Name				string
+// Age				int
+// Department		string
+// Salary			float64
 
-	user.Name = "Ram"
-	user.Email = "ram@emaple.con"
-	user.Age = 25
-	user.Active = true
+// One Employee type contaning five realted fields.
 
-	// Access individual fields using dot notation:
-	fmt.Println(user.Name)   // Ram
-	fmt.Println(user.Email)  // ram@example.com
-	fmt.Println(user.Age)    // 25
-	fmt.Println(user.Active) // true
-}
-
-// Understand it step by step
-// Step 1: Define the struct
-// type User struct {
-// 	Name   string
-// 	Email  string
-// 	Age    int
-// 	Active bool
-// }
-
-// Let's break it down:
-// Code			Meaning
-// type			Creates a new type
-// User			Name of our struct
-// struct 		Tells Go we're defining a struct
-// Name			A field that store a name
-// Email		A field that store an email
-// Age			A field that store an age
-// Active		A field that store a boolean
-
-// Step 2: Create a struct variable
-// var user User
-// Here:
-// . user is the variable name.
-// . User is the struct type.
-
-// Step 3: Assign value to fields
-// user.Name = "Ram"
-// user.Email = "ram@example.com"
-// user.Age = 25
-// user.Active = true
-
-// The dot(.) operator allows us to access struct fields.
-// For example:
-// user.Name
-// user.Email
-// user.Age
-// user.Active
-
-// Rememeber: A struct is like a container, and its fields are the individual pieces of infromation inside it.
-// Real-world usage: Structs are the foundation for modeling users, products, orders, API payloads, and database records in Go.
+// Important: Defining a struct does not automatically create an employee. It only defines the structure that employee data will follow.
 
 // 2. Creating structs - the three method you need
 // Method A: Struct literal with name fields
@@ -260,13 +236,141 @@ func updateNames(students *Students) {
 	students.Name = "Ram"
 }
 
+// 3. Accessing and Updating Struct Fields
+// Once you create a struct, you can access and update its fields using the dot (.) operator.
+
+// A. Accessging Struct Fields
+// Accessgin means, retrieving or reading a field's value.
+
+// Syntax:
+// variableName.FieldName
+
+// Example:
+func accessgingStructField() {
+	person := Person{
+		Name: "Bishan",
+		Age:  22,
+		City: "Lalitpur",
+	}
+
+	// Access fields
+	fmt.Println(person.Name)
+	fmt.Println(person.Age)
+	fmt.Println(person.City)
+
+	// Output:
+	// Bishan
+	// 22
+	// Lalitpur
+}
+
+// B. Updating Struct fields
+// Updating means changing an existing field's value.
+
+// Syntax
+// variableName.FieldName = newValue
+
+// Example:
+func updatingStructField() {
+	person := Person{
+		Name: "Bishan",
+		Age:  22,
+		City: "Lalitpur",
+	}
+
+	// Update fields
+	person.Name = "Mamita"
+	person.Age = 21
+	person.City = "Diktel"
+
+	fmt.Println(person.Name)
+	fmt.Println(person.Age)
+	fmt.Println(person.City)
+
+	// Output:
+	// Mamita
+	// 21
+	// Diktel
+}
+
+// Important:
+// Opeartion			Meaning				Example
+// Accessing			Reading a field		person.Name
+// Updating				Changing a field	person.Name = "Ram"
+
+// Remember: You can use the dot (.) operator to access and update struct fields, whether you have a noraml struct variable or a pointer to a struct.
+
+// 4. Comparing Struct
+// Go allows you to compare two struct values using:
+// . == - Checks whether two structs are equal.
+// . != - Checks whether two structs are different.
+
+// A. Comparing struct using ==
+func equal() {
+	person1 := Person{
+		Name: "Bishan",
+		Age:  22,
+		City: "Lalitpur",
+	}
+
+	person2 := Person{
+		Name: "Bishan",
+		Age:  22,
+		City: "Lalitpur",
+	}
+
+	fmt.Println(person1 == person2)
+
+	// Output: true
+}
+
+// Why?
+// Go compares every field in both structs. Sine all coresponding field have equal values, the result is true.
+
+// B. Comparing structs using !=
+func notEqual() {
+	person1 := Person{
+		Name: "Bishan",
+		Age:  22,
+		City: "Lalitpur",
+	}
+
+	person2 := Person{
+		Name: "Kailash",
+		Age:  20,
+		City: "Lalitpur",
+	}
+
+	fmt.Println(person1 != person2)
+
+	// Output: true
+}
+
+// Why?
+// At least one corresponding field has a different vaue, so the structs are not equal.
+
+// C. Important: When can you compare structs?
+// A struct is comparable using == and != only when all its fields have comparable type.
+
+// Field type								Comparable?
+// int										Yes
+// string									Yes
+// float64									Yes
+// bool										Yes
+// Array (if elements are comparable)		Yes
+// Slice									No
+// Map										No
+// Function									No
+
+// For example, a struct contaning a slice cannot be directly comparable using ==.
+
 func main() {
 	withoutStruct()
-	withStruct()
 	structLiteral()
 	zeroValueStruct()
 	pointerStructLiteral()
 
+	// Withour Pointer
 	student := Student{
 		Name: "Bishan",
 		Age:  22,
@@ -281,6 +385,7 @@ func main() {
 
 	// The function changes its own copy, not the original.
 
+	// With Pointer
 	students := &Students{
 		Name: "Bishan",
 		Age:  22,
@@ -293,4 +398,9 @@ func main() {
 	// Why?
 	// The function receives a pointer to the original struct.
 	// Therefore, it can modify the origianl struct.
+
+	accessgingStructField()
+	updatingStructField()
+	equal()
+	notEqual()
 }
