@@ -227,13 +227,8 @@ func updateName(student Student) {
 }
 
 // B. With Pointer
-type Students struct {
-	Name string
-	Age  int
-}
-
-func updateNames(students *Students) {
-	students.Name = "Ram"
+func updateNames(student *Student) {
+	student.Name = "Ram"
 }
 
 // 3. Accessing and Updating Struct Fields
@@ -364,18 +359,271 @@ func notEqual() {
 
 // For example, a struct contaning a slice cannot be directly comparable using ==.
 
+// 5. Slice of Structs
+// This is one of the most important struct concepts for backend development.
+
+// Why?
+// Imagine you're building an Employment Management System.
+// You want to store infromation about 100 employees.
+
+// You already know how to create one employee:
+// employee1 := Employee{
+// 	ID:         101,
+// 	Name:       "Bishan",
+// 	Age:        22,
+// 	Department: "IT",
+// 	Salary:     10000.00,
+// }
+
+// But how do you store multiple employees together?
+
+// You could create:
+// employee1 := Employee{ID: 101, Name: "Bihsan", Age: 22, Department: "IT", Salary: 10000.00}
+// employee2 := Employee{ID: 101, Name: "Bihsan", Age: 22, Department: "IT", Salary: 10000.00}
+// employee3 := Employee{ID: 101, Name: "Bihsan", Age: 22, Department: "IT", Salary: 10000.00}
+
+// But this isn't suitable when you have hundreds of employees.
+
+// Solution: Slice of Structs
+// 5.1 What is a slice of structs?
+// A slice of structs is simply a slice that stores multiple struct values.
+
+// For example:
+func sliceOfStruct() {
+	employees := []Employee{
+		{ID: 101, Name: "Bishan", Age: 22, Department: "IT", Salary: 10000.00},
+		{ID: 102, Name: "Kailash", Age: 20, Department: "Finance", Salary: 11000.0},
+	}
+
+	fmt.Println(employees)
+}
+
+// Let's visualize it.
+// employees - []Employee
+// Index 0			Employee
+// ID				101
+// Name				Bishan
+// Age				22
+// Department		IT
+// Salary			10000.00
+
+// Index 1			Employee
+// ID				102
+// Name				Kailash
+// Age				20
+// Department		Finance
+// Salary			11000.0
+
+// Onc slice contaning three Employees struct values.
+
+// Notice:
+// . []Employee means a slice of Employee.
+// . Each element is an Employee struct.
+// . Every employee has its own ID, Name, Age, Department and Salary.
+
+// 5.2 Accessing struct values inside a slice
+// You already know how to access slice elements using indexs.
+// You also know how to access struct field using the dot (.) operator.
+
+// We simply combine them:
+// fmt.Println(employees[0].Name)
+// fmt.Println(employees[1].Name)
+
+// Output:
+// Bishan
+// Kailash
+
+// Understand this expression:
+// employees[0].Name
+
+// . employees - slice name.
+// . [0] - first element.
+// . Name - Name field of that employee
+
+// This combination is extremely important. You'll use it frequently in real Go applications.
+
+// 5.3 Display all employees using a loop
+// Instance of printing every elements manually, use range.
+func displayEmployees(employees []Employee) {
+	fmt.Println("\n--- Employee List ---")
+
+	for _, employee := range employees {
+		fmt.Println("ID: ", employee.ID)
+		fmt.Println("Name: ", employee.Name)
+		fmt.Println("Age: ", employee.Age)
+		fmt.Println("Department: ", employee.Department)
+		fmt.Println("Salary: ", employee.Salary, "\n")
+	}
+}
+
+// Output:
+// --- Employee List ---
+// ID:  101
+// Name:  Hari
+// Age:  20
+// Department:  IT
+// Salary:  1000
+
+// ID:  102
+// Name:  Ram
+// Age:  25
+// Department:  Busiess
+// Salary:  10000
+
+// ID:  103
+// Name:  Sita
+// Age:  18
+// Department:  Digital Marketing
+// Salary:  1000
+
+// ID:  104
+// Name:  Gita
+// Age:  22
+// Department:  Sales
+// Salary:  10000
+
+// Notice the function parameter:
+// func displayEmployees(employees []Employee)
+
+// We are passing a slice of Employee structs into the function.
+// This is how you start building reusable functionality.
+
+// 5.4 Adding employees using append()
+// You already know append() from slices.
+
+// The same function works with slices of structs
+func addingEmployees() {
+	employees := []Employee{
+		{ID: 101, Name: "Hari", Age: 20, Department: "IT", Salary: 1000.00},
+		{ID: 102, Name: "Ram", Age: 25, Department: "Busiess", Salary: 10000.00},
+		{ID: 103, Name: "Sita", Age: 18, Department: "Digital Marketing", Salary: 1000.00},
+		{
+			ID:         104,
+			Name:       "Gita",
+			Age:        22,
+			Department: "Sales",
+			Salary:     10000.00,
+		},
+	}
+
+	newEmployee := Employee{
+		ID:         104,
+		Name:       "Sham",
+		Age:        26,
+		Department: "IT",
+		Salary:     1000.00,
+	}
+
+	employees = append(employees, newEmployee)
+
+	fmt.Println(employees)
+}
+
+// output:
+// [{101 Hari 20 IT 1000} {102 Ram 25 Busiess 10000} {103 Sita 18 Digital Marketing 1000} {104 Gita 22 Sales 10000} {104 Sham 26 IT 1000}]
+
+// The important part:
+// employees = appand(employees, newEmployee)
+
+// It adds a new Employee struct to the slice.
+
+// 5.5 Updating employees
+// Let's say you want to update Ram's age.
+
+// You can use a loop to find the employee.
+func updateEmployeeAge(employees []Employee, id int, newAge int) {
+	for i := range employees {
+
+		if employees[i].ID == id {
+			employees[i].Age = newAge
+			return
+		}
+	}
+}
+
+// Call it:
+// updateEmployeeAge(employees, 101, 26)
+
+// Why use:
+// employees[i].Age = newAge
+
+// Instead of:
+// employee.Age = newAge
+
+// Because employee from a range loop is a copy of the current struct value. Using the index let's us modify the actual element in the slice.
+
+// Important: Passing a slice to a function copies the slice descriptor, not the entire underlying array.
+// Therefore, updating existing elements through the slice parameter modifies the shared underlying array.
+
+// 5.6 Searching for an employee
+// Another common real-world operation.
+
+func findEmployee(employees []Employee, id int) {
+
+	for _, employee := range employees {
+		if employee.ID == id {
+			fmt.Println("\nID: ", employee.ID)
+			fmt.Println("Name: ", employee.Name)
+			fmt.Println("Age: ", employee.Age)
+			fmt.Println("Department: ", employee.Department)
+			fmt.Println("Salary: ", employee.Salary)
+			return
+		}
+	}
+
+	fmt.Println("Employee not found.")
+}
+
+// Call:
+// findEmployee(employees, 102)
+
+// This is similar to serching for a key in a map, except here we searching through a slice.
+
+// 5.7 Removing an employee
+// You already learned how to remove elements from slice.
+// Let's apply that knowledge.
+func removeEmployee(employees []Employee, id int) []Employee {
+	for i := range employees {
+		if employees[i].ID == id {
+			employees = append(employees[:i], employees[i+1:]...)
+
+			return employees
+		}
+	}
+
+	return employees
+}
+
+// Call:
+// employees = removeEmployee(employees, 102)
+
+// This remove the employee whose ID is 102.
+
+// Notice why we return the slice:
+// return employees
+
+// Because removing an elements changes the slice length. We need to received the updated slice.
+
+// 5.8 Common mistake and best practices
+// Mistake														Better approach
+// Using separate variables for every employee					Use []Employee
+// Printing every element manually								Use range
+// Updating a range variable instead of the slice element		Use employees[i]
+// Forgetting to assign the returned slice after removal		Use employees = removeEmployee(...)
+// Duplicating search logic everywhere							Create reusable functions
+// Using unclear function names									Use names like addEmployee, findEmployee
 func main() {
 	withoutStruct()
 	structLiteral()
 	zeroValueStruct()
 	pointerStructLiteral()
 
-	// Withour Pointer
 	student := Student{
 		Name: "Bishan",
 		Age:  22,
 	}
 
+	// Without Pointer
 	updateName(student)
 
 	fmt.Println(student.Name) // Output: Bishan
@@ -386,14 +634,9 @@ func main() {
 	// The function changes its own copy, not the original.
 
 	// With Pointer
-	students := &Students{
-		Name: "Bishan",
-		Age:  22,
-	}
+	updateNames(&student)
 
-	updateNames(students)
-
-	fmt.Println(students.Name) // Output: Ram
+	fmt.Println(student.Name) // Output: Ram
 
 	// Why?
 	// The function receives a pointer to the original struct.
@@ -403,4 +646,26 @@ func main() {
 	updatingStructField()
 	equal()
 	notEqual()
+	sliceOfStruct()
+
+	// Call the function
+	employees := []Employee{
+		{ID: 101, Name: "Hari", Age: 20, Department: "IT", Salary: 1000.00},
+		{ID: 102, Name: "Ram", Age: 25, Department: "Busiess", Salary: 10000.00},
+		{ID: 103, Name: "Sita", Age: 18, Department: "Digital Marketing", Salary: 1000.00},
+		{
+			ID:         104,
+			Name:       "Gita",
+			Age:        22,
+			Department: "Sales",
+			Salary:     10000.00,
+		},
+	}
+
+	displayEmployees(employees)
+	addingEmployees()
+	updateEmployeeAge(employees, 101, 25)
+	findEmployee(employees, 102)
+	updatedSlice := removeEmployee(employees, 102)
+	fmt.Println("\nAfter remove employee: ", updatedSlice)
 }
