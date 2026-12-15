@@ -612,6 +612,127 @@ func removeEmployee(employees []Employee, id int) []Employee {
 // Forgetting to assign the returned slice after removal		Use employees = removeEmployee(...)
 // Duplicating search logic everywhere							Create reusable functions
 // Using unclear function names									Use names like addEmployee, findEmployee
+
+// 6. Map of Structs
+// 6.1 Why do we need a map of structs?
+// Imagine you're building an Employee Management System.
+
+// You have three employees:
+// Previously, you stored employees using slice:
+// employees := []Employee{
+//     {ID: 101, Name: "Ram", Department: "IT", Salary: 50000},
+//     {ID: 102, Name: "Sita", Department: "HR", Salary: 45000},
+//     {ID: 103, Name: "Hari", Department: "Finance", Salary: 60000},
+// }
+
+// What if you want to find employee ID 102?
+// You need to loop through the slice and check each employee.
+// for _, employee := range employees {
+//     if employee.ID == 102 {
+//         fmt.Println(employee.Name)
+//     }
+// }
+
+// This works perfectly.
+// But Go maps offer another approach.
+// You can use an employee's ID as the map key and store theri complete Employee struct as the value.
+
+// 6.2 What is a map of structs?
+// A map of structs means storing struct values inside a map using keys.
+// Think of a employee ID as a key and employee infromation as its value.
+
+// Understand the structure:
+// employees - map[int]Employee
+
+// Key: 101					Employee value
+// ID: 101
+// Name: Ram
+// Department: IT
+// Salary: 50000
+
+// Key: 102					Employee value
+// ID: 102
+// Name: Sita
+// Department: HR
+// Salary: 45000
+
+// Key: 103					Employee value
+// ID: 103
+// Name: Hari
+// Department: Finance
+// Salary: 60000
+
+// The syntax:
+// map[int]Employee
+
+// . map - creates a map
+// . [int] - key data type
+// . Employee - value data type
+
+// Notice that the value is an entire struct, not just a string or integer.
+
+// 6.3 Creating a map of structs
+// Syntax:
+// map[keyType]StructName
+
+// Example:
+func createMapOfStruct() {
+	employees := map[int]Employee{
+		101: {
+			ID:         101,
+			Name:       "Ram",
+			Age:        25,
+			Department: "IT",
+			Salary:     50000.00,
+		},
+		102: {
+			ID:         102,
+			Name:       "Sita",
+			Age:        23,
+			Department: "HR",
+			Salary:     45000.99,
+		},
+		103: {
+			ID:         103,
+			Name:       "Hari",
+			Age:        28,
+			Department: "Finance",
+			Salary:     35000.99,
+		},
+	}
+
+	fmt.Println(employees)
+}
+
+// Let's understand:
+// Code					Meaning
+// map					Creates a map
+// int					key data type
+// Employee				Value data type
+// 101					Employee ID used as key
+// {ID: 101, ...}		Employee struct value
+
+// Think of the struct like this:
+// employees - map[int]Employee
+
+// Key: 101					Employee value
+// ID: 101
+// Name: Ram
+// Department: IT
+// Salary: 50000.00
+
+// Key: 102					Employee value
+// ID: 102
+// Name: Sita
+// Department: HR
+// Salary: 45000.99
+
+// Key: 103					Employee value
+// ID: 103
+// Name: Hari
+// Department: Finance
+// Salary: 35000.99
+
 func main() {
 	withoutStruct()
 	structLiteral()
@@ -668,4 +789,5 @@ func main() {
 	findEmployee(employees, 102)
 	updatedSlice := removeEmployee(employees, 102)
 	fmt.Println("\nAfter remove employee: ", updatedSlice)
+	createMapOfStruct()
 }
