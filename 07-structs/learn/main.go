@@ -733,6 +733,96 @@ func createMapOfStruct() {
 // Department: Finance
 // Salary: 35000.99
 
+// 6.4 Accessing employee infromation
+// This is where maps become convenient.
+
+func accessginEmployeeInfromation() {
+	employees := map[int]Employee{
+		101: {
+			ID:         1,
+			Name:       "Bishan",
+			Age:        22,
+			Department: "IT",
+			Salary:     50000.00,
+		},
+		102: {
+			ID:         2,
+			Name:       "Mamita",
+			Age:        21,
+			Department: "HR",
+			Salary:     49000.99,
+		},
+	}
+
+	employee := employees[102]
+
+	fmt.Println(employee.Name)
+	fmt.Println(employee.Age)
+	fmt.Println(employee.Department)
+	fmt.Println(employee.Salary)
+
+	// Output:
+	// Mamita
+	// 21
+	// HR
+	// 49000.00
+
+	// You don't need to loop through all employees to find ID 102.
+	// You can access the employee directly using the key.
+
+	// You can also access a field directly:
+	fmt.Println(employees[101].Name) // Output: Bishan
+}
+
+// 6.5 Checking whether an employee exist using comma-ok
+// Remember your previous Go maps lesson?
+
+// You learned:
+// value, ok := myMap[key]
+
+// The same concept works with struct values.
+func commaOK() {
+	employees := map[int]Employee{
+		101: {
+			ID:         1,
+			Name:       "Bishan",
+			Age:        22,
+			Department: "IT",
+			Salary:     50000.00,
+		},
+		102: {
+			ID:         2,
+			Name:       "Mamita",
+			Age:        21,
+			Department: "HR",
+			Salary:     49000.99,
+		},
+	}
+
+	if employee, ok := employees[102]; ok {
+		fmt.Println("Employee found!")
+		fmt.Println(employee.Name)
+	} else {
+		fmt.Println("Employee not found.")
+	}
+
+	// Why use ok?
+	// Because if an employee doesn't exist, Go returns the zero value of the struct.
+	// The zero value alone cannot reliably tell you whether the employee exists.
+
+	if employee, ok := employees[999]; ok {
+		fmt.Println("Employee found!")
+		fmt.Println(employee.Name)
+	} else {
+		fmt.Println("Employee not found.")
+	}
+
+	// employee gets an empty Employee stuct.
+	// ok becomes false.
+
+	// Always use ok when you need to check whether a key exists.
+}
+
 func main() {
 	withoutStruct()
 	structLiteral()
@@ -790,4 +880,6 @@ func main() {
 	updatedSlice := removeEmployee(employees, 102)
 	fmt.Println("\nAfter remove employee: ", updatedSlice)
 	createMapOfStruct()
+	accessginEmployeeInfromation()
+	commaOK()
 }
