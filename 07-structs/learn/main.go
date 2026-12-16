@@ -823,6 +823,160 @@ func commaOK() {
 	// Always use ok when you need to check whether a key exists.
 }
 
+// 6.6 Adding employees
+// Adding a new employee is simple.
+func adddingEmployees() {
+	employees := map[int]Employee{
+		101: {
+			ID:         1,
+			Name:       "Bishan",
+			Age:        22,
+			Department: "IT",
+			Salary:     50000.00,
+		},
+		102: {
+			ID:         2,
+			Name:       "Mamita",
+			Age:        21,
+			Department: "HR",
+			Salary:     49000.99,
+		},
+	}
+
+	employees[103] = Employee{
+		ID:         3,
+		Name:       "Sophia",
+		Age:        19,
+		Department: "HR",
+		Salary:     25000.99,
+	}
+
+	fmt.Println(employees)
+
+	// This adds a new key-value pair.
+}
+
+// 6.7 Updating employee information
+// You can update the entire struct.
+func updatingEmployee() {
+	employees := map[int]Employee{
+		101: {
+			ID:         1,
+			Name:       "Bishan",
+			Age:        22,
+			Department: "IT",
+			Salary:     50000.00,
+		},
+		102: {
+			ID:         2,
+			Name:       "Mamita",
+			Age:        21,
+			Department: "HR",
+			Salary:     49000.99,
+		},
+	}
+
+	fmt.Println("Before update: ", employees)
+
+	employees[101] = Employee{
+		ID:         101,
+		Name:       "Ram",
+		Age:        25,
+		Department: "Finance",
+		Salary:     41000.00,
+	}
+
+	fmt.Println("After update: ", employees)
+
+	// Or update a specific field.
+	// Here is an important difference from slice.
+
+	// You cannot directly modify a field of a struct stored as a map value.
+	// employees[101].Salary = 70000.00 // This does not compiled
+
+	// Why?
+	// Map values are not directly addressable:
+	// Instead, use this approach:
+	employee := employees[101]
+
+	employee.Salary = 70000.00
+
+	employees[101] = employee
+
+	fmt.Println("Update specific field: ", employees)
+
+	// Three steps:
+	// 1. Get the employee from the map.
+	// 2. Update the employee's field.
+	// 3. Store the updated employee back into the map.
+
+	// Remember this rule. It is a very common Go mistake.
+}
+
+// 6.8 Deleting an employee
+// You already learned delete() from maps.
+// It works exactly the same way.
+func deleteEmployee() {
+	employees := map[int]Employee{
+		101: {
+			ID:         1,
+			Name:       "Bishan",
+			Age:        22,
+			Department: "IT",
+			Salary:     50000.00,
+		},
+		102: {
+			ID:         2,
+			Name:       "Mamita",
+			Age:        21,
+			Department: "HR",
+			Salary:     49000.99,
+		},
+		103: {
+			ID:         3,
+			Name:       "Ram",
+			Age:        25,
+			Department: "Finance",
+			Salary:     41000.00,
+		},
+	}
+
+	delete(employees, 102)
+
+	// This removes employee ID 102 from the map.
+}
+
+// 6.9 Passing a map of structs to functions.
+// You can pass a map of structs to functions just like a normal map.
+func displayEmployee(employees map[int]Employee) {
+	for id, employees := range employees {
+		fmt.Println("ID: ", id)
+		fmt.Println("Name: ", employees.Name)
+		fmt.Println("Age: ", employees.Age)
+		fmt.Println("Department: ", employees.Department)
+		fmt.Println("Salary: ", employees.Salary)
+	}
+}
+
+// One important things: maps are reference-like. When you pass a map to a function, the function can update its entire, and those changes are visible to the caller.
+
+// 6.10 Slice of structs vs Map of structs
+// This is one important to understand before building projects.
+
+// Feature				Slice of Structs			Map of Structs
+// Declearation			[]Employee					map[int]Employee
+// Access				Index						Key
+// Search by ID			Loop						Direct lookup
+// Add					append()					Assign key
+// Delete				Slice operations			delect()
+// order				Preserve elements order		No guaranted order
+
+// When should you use each?
+// . Use a slice when you need an ordered collection or want to process all records in sequence.
+// . Use a map when you frequently look up records using an unique key, such as an employee ID.
+
+// In real backend applications, you'll encounter both.
+
 func main() {
 	withoutStruct()
 	structLiteral()
@@ -882,4 +1036,32 @@ func main() {
 	createMapOfStruct()
 	accessginEmployeeInfromation()
 	commaOK()
+	adddingEmployees()
+	updatingEmployee()
+	deleteEmployee()
+
+	employee := map[int]Employee{
+		101: {
+			ID:         1,
+			Name:       "Bishan",
+			Age:        22,
+			Department: "IT",
+			Salary:     50000.00,
+		},
+		102: {
+			ID:         2,
+			Name:       "Mamita",
+			Age:        21,
+			Department: "HR",
+			Salary:     49000.99,
+		},
+		103: {
+			ID:         3,
+			Name:       "Ram",
+			Age:        25,
+			Department: "Finance",
+			Salary:     41000.00,
+		},
+	}
+	displayEmployee(employee)
 }
