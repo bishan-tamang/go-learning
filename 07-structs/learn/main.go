@@ -1,6 +1,8 @@
 package main
 
-import "fmt"
+import (
+	"fmt"
+)
 
 // Structs are one of the most important Go concepts for backend development. You use them to represent real-world entities such as users, products, order,
 // payments, API requests and database records.
@@ -1360,6 +1362,244 @@ func nestedStructWithSlices() {
 // . Order - Customer
 // . Product - Dimensions
 
+// 8. Structs with Slices and Maps
+// Structs with Slices and Maps is epecially useful for backend devleopment bacause real-world data often contains collection of information.
+
+// For example:
+// . A user can have multiple phone numbers.
+// . A student can have multiple marks.
+// . A product can have multiple tags.
+// . An employee can have skills stored by category.
+
+// 8.1 Struct containing a slice.
+// A struct with slice means putting a slice inside a struct.
+// A struct can have a slice as one its field.
+
+// Imagine that we want to store a student's infromation and multiple marks.
+type StudentSlice struct {
+	ID    int
+	Name  string
+	Marks []int
+}
+
+func structWithSlice() {
+	student1 := StudentSlice{
+		ID:    1,
+		Name:  "Bishan",
+		Marks: []int{80, 75, 90, 85},
+	}
+
+	fmt.Println(student1)
+
+	// Understand this:
+	// type StudentInfo struct {
+	// 	ID    int
+	// 	Name  string
+	// 	Marks []int
+	// }
+
+	// . ID stores an integer
+	// . Name stores a string.
+	// . Marks stores multiple integers using a slice.
+
+	// Notice:
+	// Marks []int
+
+	// This means the marks field can hold multiple integer values.
+
+	// Accessing slice fields
+	// You can access a slice field using dot notation.
+
+	fmt.Println(student1.Marks)
+	fmt.Println(student1.Marks[0])
+	fmt.Println(student1.Marks[1])
+
+	// Output:
+	// 80, 75, 90, 85
+	// 80
+	// 75
+
+	// Adding elements to a slice field
+	// You can use append() just like a normal slice.
+	student1.Marks = append(student1.Marks, 95)
+
+	fmt.Println(student1.Marks)
+
+	// Output: 80, 75, 90, 85, 95
+
+	// Important: when adding an elements, assing the result of append() back to the slice field.
+	// student1.Marks = append(student1.Marks, 95)
+
+	// This works exactly like looping thorugh a normal slice.
+}
+
+// 8.2 Struct contaning a map
+// A struct with map means putting a map inside a struct.
+// A struct can also contain a map as one of its fields.
+
+// Imagine that we want to store a student's marks by subject.
+type StudentMap struct {
+	ID    int
+	Name  string
+	Marks map[string]int
+}
+
+func structWithMap() {
+	student1 := StudentMap{
+		ID:   1,
+		Name: "Bishan",
+		Marks: map[string]int{
+			"Math":    85,
+			"Science": 90,
+			"English": 80,
+		},
+	}
+
+	fmt.Println(student1)
+
+	// Understand this field:
+	// Marks map[string]int
+
+	// It means:
+	// . Key: string (subject name)
+	// . Value: int (subject mark)
+
+	// Accessing map field
+	fmt.Println(student1.Marks["Math"])
+	fmt.Println(student1.Marks["English"])
+
+	// Output:
+	// 85
+	// 80
+
+	// Adding and updating map values
+	// You can add or update map values using the map key.
+	student1.Marks["Computer"] = 95 // Add because Computer key did not exist in the marks map.
+	student1.Marks["Math"] = 92     // Update because Math key is already exist in the marks map.
+
+	// Delect map value
+	delete(student1.Marks, "English")
+
+	// Checking whether a key exists
+	// Use the comma-ok pattern:
+	mark, ok := student1.Marks["Math"]
+
+	if ok {
+		fmt.Println("Math marks: ", mark)
+	} else {
+		fmt.Println("Subject not found")
+	}
+
+	// This is useful because a map lookup can return the zero value even when a key doen't exist..
+}
+
+// 8.3 Struct contaning both slices and maps
+// Now let's combine both concepts.
+
+// Imagine an employee record containing:
+// Basic employee information.
+// Multiple skills in a slice.
+// Salary infromation by year in a map.
+
+type EmployeeStructWithSliceMap struct {
+	Id         int
+	Name       string
+	Department string
+	Skills     []string
+	Salary     map[int]float64
+}
+
+func structWithSliceAndMap() {
+	employee1 := EmployeeStructWithSliceMap{
+		Id:         101,
+		Name:       "Bishan",
+		Department: "Backend Development",
+		Skills: []string{
+			"Go",
+			"SQL",
+			"Git",
+			"REST API",
+		},
+		Salary: map[int]float64{
+			2024: 25000.00,
+			2025: 35000.00,
+			2026: 45000.00,
+		},
+	}
+
+	fmt.Println("Name: ", employee1.Name)
+	fmt.Println("Skills: ", employee1.Skills)
+	fmt.Println("Salary: ", employee1.Salary)
+
+	// Notice how we initialize both collections inside the struct literal.
+	// Skills: []string{"Go", "SQL", "Git"}
+
+	// Salary: map[int]float64{
+	//     2024: 25000,
+	//     2025: 35000,
+	// }
+
+	// Updating employee
+	// Adding a new skill
+	employee1.Skills = append(employee1.Skills, "Docker")
+
+	// Add a new salary record
+	employee1.Salary[2027] = 55000.00
+
+	// Updating department
+	employee1.Department = "Senior Backend Development"
+
+	fmt.Println(employee1)
+
+	// You can use all operations you already learned for slices and maps.
+}
+
+// 8.4 Passing structs with slices and maps to functions.
+// You can pass a struct contaning slices and maps to a function just like any other struct.
+
+// For example:
+func displayEmployeeSliceMap(employee EmployeeStructWithSliceMap) {
+	fmt.Println("Name: ", employee.Name)
+
+	fmt.Println("Skills: ")
+	for _, skill := range employee.Skills {
+		fmt.Println("-", skill)
+	}
+
+	fmt.Println("Salarys: ")
+	for year, salary := range employee.Salary {
+		fmt.Println(year, salary)
+	}
+}
+
+// Important concept:
+// Passing a struct by value copies the struct's field, but slices and maps inside it refer to underlying shared data.
+
+// For example
+func addSKill(employee EmployeeStructWithSliceMap) {
+	employee.Skills = append(employee.Skills, "Docker")
+	fmt.Println("Without pointer in main function: ", employee.Skills)
+}
+
+// Here, the function receives a copy of the struct. The slice header is copied, and append() may use a new backing array. Therefore, you should not rely
+// on this function to update the original struct's slice.
+
+// For predictable updates, use a pointer:
+func addSkills(employee *EmployeeStructWithSliceMap) {
+	employee.Skills = append(employee.Skills, "Docker")
+
+	fmt.Println("With Pointer: ", employee.Skills)
+}
+
+// For a map field, modifying an existing map, through the copied struct is visible to the original map:
+func addSalary(employee EmployeeStructWithSliceMap) {
+	employee.Salary[207] = 65000.00
+}
+
+// This works because the copied map value refers to the same underlying map.
+
+// Best practice: When a function is intended to update a struct, use a pointer receiver/parameter to make that intention clear.
+
 func main() {
 	withoutStruct()
 	structLiteral()
@@ -1467,4 +1707,33 @@ func main() {
 	displayAddress(user.Address)
 	zeroValue()
 	nestedStructWithSlices()
+	structWithSlice()
+	structWithMap()
+	structWithSliceAndMap()
+	employee1 := EmployeeStructWithSliceMap{
+		Id:         101,
+		Name:       "Bishan",
+		Department: "Backend Development",
+		Skills: []string{
+			"Go",
+			"SQL",
+			"Git",
+			"REST API",
+		},
+		Salary: map[int]float64{
+			2024: 25000.00,
+			2025: 35000.00,
+			2026: 45000.00,
+		},
+	}
+
+	displayEmployeeSliceMap(employee1)
+	addSKill(employee1)
+	fmt.Println("Without pointer in main function: ", employee1.Skills)
+
+	addSkills(&employee1)
+	fmt.Println("With Pointer: ", employee1.Skills)
+
+	addSalary(employee1)
+	fmt.Println(employee1.Salary)
 }
