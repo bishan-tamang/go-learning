@@ -977,6 +977,389 @@ func displayEmployee(employees map[int]Employee) {
 
 // In real backend applications, you'll encounter both.
 
+// 7. Nested Structs
+// 7.1 What is nested struct?
+// A nested struct means using one struct as a field inside another struct.
+
+// Let's understand with a real-world example.
+// Imagine you're building a User Management System
+
+// A User has:
+// . ID
+// . Name
+// . Email
+// . Address
+
+// The address itself has:
+// . City
+// . Country
+// . Street
+
+// You could put all these field inside one struct.
+// type User struct {
+// 	ID      int
+// 	Name    string
+// 	Email   string
+// 	City    string
+// 	Country string
+// 	street  string
+// }
+
+// This works, but imagine your user has more information:
+// . Personal address
+// . Office address
+// . Billing address
+// . Shippig address
+
+// The struct become difficult to organize.
+
+// A better approach is to create a seperate Address struct and use it indise User.
+
+// 7.2 Creating you first nested struct
+// First, define the Address struct:
+type Address struct {
+	Street  string
+	City    string
+	Country string
+}
+
+// Now define the User struct:
+type User struct {
+	ID      int
+	Name    string
+	Email   string
+	Address Address
+}
+
+// Look carefully at this field:
+// Address Address
+
+// The first Address is the field name.
+// The second Address is the struct type.
+// In simple word, the User struct conatins another struct called Address.
+
+// 7.3 Creating a nested struct variable
+func nestedStructVaraiable() {
+	user1 := User{
+		ID:    101,
+		Name:  "Ram",
+		Email: "ram@gmail.com",
+
+		Address: Address{
+			Street:  "Main Street",
+			City:    "Lalitpur",
+			Country: "Nepal",
+		},
+	}
+
+	fmt.Println(user1)
+
+	// Let's understand the important part:
+	// Address: Address{
+	// 		Street:  "Main Street",
+	// 		City:    "Lalitpur",
+	// 		Country: "Nepal",
+	// 	}
+
+	// Break it down:
+	// Code					Meaning
+	// Address				Field inside User
+	// Address{}			Creates an Addresss struct
+	// Street				Address Field
+	// City					Address Field
+	// Country 				Address Field
+
+	// Remember: The oute struct is User, and the inner struct is Address.
+
+	// Visualize the structure
+	// User							Outer Struct
+	// ID: 101
+	// Name: Ram
+	// Email: ram@gmail.com
+
+	// Address						Nested struct
+	// Street: Main street
+	// City: Lalitpur
+	// Country: Nepal
+}
+
+// 7.4 Accessing nested struct field
+// You already know how to access normal struct fields using the dot (.) operator.
+
+// For nested structs, you simply use the dot operator mutlitple times.
+func accessingNestedStruct() {
+	user1 := User{
+		ID:    101,
+		Name:  "Ram",
+		Email: "ram@gmail.com",
+
+		Address: Address{
+			Street:  "Main Street",
+			City:    "Lalitpur",
+			Country: "Nepal",
+		},
+	}
+
+	fmt.Println(user1.Name)
+	fmt.Println(user1.Address.City)
+	fmt.Println(user1.Address.Country)
+
+	// Output:
+	// Ram
+	// Lalitpur
+	// Nepal
+}
+
+// Understand this expression
+// user1.Address.City
+
+// . user1 - User variable
+// . Address - Access the Address field
+// . City - Access the City field inside Address.
+
+// The same applies to any nested struct.
+// Important: YOu don't need syntax to access nested fields. Just chain the field names using dots.
+
+// 7.5 Updating nested struct fields.
+// You can also update nested fields using the dot operator.
+// For example, imagine the user moves 	from lalitpur to kathmandu.
+func updatingNestedStruct() {
+	user1 := User{
+		ID:    101,
+		Name:  "Ram",
+		Email: "ram@gmail.com",
+
+		Address: Address{
+			Street:  "Main Street",
+			City:    "Lalitpur",
+			Country: "Nepal",
+		},
+	}
+
+	user1.Address.City = "Kathmandu"
+	user1.Address.Street = "New Road"
+
+	// Display the updated address.
+	fmt.Println(user1.Address.City)
+	fmt.Println(user1.Address.Street)
+
+	// Output:
+	// Kathamdnu
+	// New Road
+
+	// The important part:
+	// user1.Address.City = "Kathmandu"
+
+	// You're accessgin the City field inside the Address field of user1 and updating it.
+}
+
+// 7.6 Multiple nestes struct
+// Let's make this more realistic.
+
+// Imagine an employee has:
+// . Personal infromation
+// . Address infromation
+// . Job information
+
+// Instead of putting everything inside one Employee struct, we can organize it into smaller structs.
+type PersonalInfo struct {
+	Name  string
+	Age   int
+	Email string
+}
+
+type Addresss struct {
+	City    string
+	Country string
+}
+
+type JobInfo struct {
+	Department string
+	Position   string
+	Salary     float64
+}
+
+type Employees struct {
+	ID       int
+	Personal PersonalInfo
+	Address  Addresss
+	Job      JobInfo
+}
+
+// Now create an employee:
+func multipleNestedStruct() {
+	employee1 := Employees{
+		ID: 101,
+
+		Personal: PersonalInfo{
+			Name:  "Bishan",
+			Age:   22,
+			Email: "bishan@example.com",
+		},
+
+		Address: Addresss{
+			City:    "Lalitpur",
+			Country: "Nepal",
+		},
+
+		Job: JobInfo{
+			Department: "IT",
+			Position:   "Junior Backend Developer",
+			Salary:     99999.99,
+		},
+	}
+
+	// Now you can access information like this:
+	fmt.Println(employee1.Personal.Name)
+	fmt.Println(employee1.Address.City)
+	fmt.Println(employee1.Job.Position)
+	fmt.Println(employee1.Job.Salary)
+
+	// Output:
+	// Bishan
+	// Lalitpur
+	// Junior Backend Developer
+	// 99999.99
+
+	// This is how you organize realted infomation in real-world applications.
+}
+
+// 7.7 Passing nested structs to functions
+// You can pass a complete nested struct to a function just like a normal struct.
+// For example:
+func displayUser(user User) {
+	fmt.Println("ID: ", user.ID)
+	fmt.Println("Name: ", user.Name)
+	fmt.Println("Email: ", user.Email)
+
+	fmt.Println("===== Address =====")
+	fmt.Println("Street: ", user.Address.Street)
+	fmt.Println("City: ", user.Address.City)
+	fmt.Println("Country: ", user.Address.Country)
+}
+
+// You can also pass only the nested struct:
+func displayAddress(address Address) {
+	fmt.Println("Street: ", address.Street)
+	fmt.Println("City: ", address.City)
+	fmt.Println("Country: ", address.Country)
+}
+
+// Why is this useful?
+// Because you can create resuable functions that work with only the infromation they need.
+// For example:
+// . displayUser() dispaly complete user information.
+// . dispalyAddress() dispaly only address infromation.
+// . updateAddress() updates only address information.
+
+// 7.8 Zero values in nested structs
+// This is another important concept.
+// What happens when you create a User without initializing its addres?
+func zeroValue() {
+	user := User{
+		ID:   101,
+		Name: "Bishan",
+	}
+
+	// Remember, Go automatically assign zero values.
+	// That also happens to nested structs.
+	fmt.Println(user.Address.City)
+	fmt.Println(user.Address.Country)
+
+	// Output:
+	// ""
+	// ""
+
+	// Why?
+	// Because Address it self a struct, and ifs field recevie their zero values according to theri data type.
+	// You can assign values later.
+	user.Address.City = "Lalitpur"
+	user.Address.Country = "Nepal"
+
+	// Key takeway: A nested struct field has its own zero-valued struct you don't initialize it.
+}
+
+// 7.9 Nested struct with slices
+// Now let's combie what you've already learned.
+// Imagine a school has multiple student's and each student has an address.
+
+// You can store multiple students using a slice of structs, where each student contains a nested Address struct.
+type StudentAddress struct {
+	City    string
+	Country string
+}
+
+type Students struct {
+	ID      int
+	Name    string
+	Marks   float64
+	Address StudentAddress
+}
+
+// Create multiple students:
+func nestedStructWithSlices() {
+	student := []Students{
+		{
+			ID:    1,
+			Name:  "Ram",
+			Marks: 85,
+			Address: StudentAddress{
+				City:    "Lalitpur",
+				Country: "Nepal",
+			},
+		},
+		{
+			ID:    2,
+			Name:  "Sita",
+			Marks: 90,
+			Address: StudentAddress{
+				City:    "Kathmandu",
+				Country: "Nepal",
+			},
+		},
+	}
+
+	// Access theri infomation:
+	fmt.Println(student[0].Name)
+	fmt.Println(student[0].Address.City)
+
+	fmt.Println(student[1].Name)
+	fmt.Println(student[1].Address.City)
+
+	// Output:
+	// Ram
+	// Lalitpur
+
+	// Sita
+	// Kathmandu
+}
+
+// Notice how we combine:
+// . structs
+// . Nested structs
+// . Slices
+// . Struct field access.
+
+// This combine is very common when working with collection of backend data.
+
+// 7.10 Common mistake and best practices
+// Common Mistake										Better approach
+// Putting every field into one large struct			Separated related information into smaller structs
+// Confusing field name with struct type				Understand Address Address
+// Forgetting nested initialization						Use nested struct literals
+// Accessging nested fields incorrectly					Use user.Address.City
+// Using pointer unnecessarily							Prefer normal nested structs when possible
+// Creating deeply nested structures without a reason	Keep your data models simples
+
+// A good rule:
+// Use nested structs when a group of fields represents a meaningful, resusable part of another entity.
+
+// For example:
+// . User - Address
+// . Employee - PersonalInfo
+// . Order - Customer
+// . Product - Dimensions
+
 func main() {
 	withoutStruct()
 	structLiteral()
@@ -1064,4 +1447,24 @@ func main() {
 		},
 	}
 	displayEmployee(employee)
+	nestedStructVaraiable()
+	accessingNestedStruct()
+	updatingNestedStruct()
+	multipleNestedStruct()
+
+	user := User{
+		ID:    101,
+		Name:  "Ram",
+		Email: "ram@gmail.com",
+
+		Address: Address{
+			Street:  "Main Street",
+			City:    "Lalitpur",
+			Country: "Nepal",
+		},
+	}
+	displayUser(user)
+	displayAddress(user.Address)
+	zeroValue()
+	nestedStructWithSlices()
 }
