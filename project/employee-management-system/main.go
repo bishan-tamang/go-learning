@@ -48,8 +48,6 @@ func displayEmployee(employees []Employee) {
 
 // SEARCH - Find employee by ID
 func findEmployeeByID(employees []Employee, id int) (Employee, bool) {
-	fmt.Println("\n----- Search Employee By ID -----")
-
 	for _, employee := range employees {
 		if employee.ID == id {
 			return employee, true
@@ -61,8 +59,6 @@ func findEmployeeByID(employees []Employee, id int) (Employee, bool) {
 
 // UPDATE - Update employee department and salary
 func updateEmployee(employees []Employee, id int, department string, salary float64) ([]Employee, bool) {
-	fmt.Println("\n----- Update Employee Information -----")
-
 	for i := range employees {
 		if employees[i].ID == id {
 			if department == "" || salary < 0 {
@@ -81,8 +77,6 @@ func updateEmployee(employees []Employee, id int, department string, salary floa
 
 // DELETE - Remove an employee
 func deleteEmployee(employees []Employee, id int) ([]Employee, bool) {
-	fmt.Println("\n----- Delete Employee -----")
-
 	for i := range employees {
 		if employees[i].ID == id {
 			return append(employees[:i], employees[i+1:]...), true
@@ -93,12 +87,9 @@ func deleteEmployee(employees []Employee, id int) ([]Employee, bool) {
 }
 
 // Find highest-paid employee
-func highestPaidEmployee(employees []Employee) {
-	fmt.Println("\n----- Highest Paid Employee -----")
-
+func highestPaidEmployee(employees []Employee) (Employee, bool) {
 	if len(employees) == 0 {
-		fmt.Println("No employees available.")
-		return
+		return Employee{}, false
 	}
 
 	highestPaid := employees[0]
@@ -109,10 +100,7 @@ func highestPaidEmployee(employees []Employee) {
 		}
 	}
 
-	fmt.Printf("ID: %d\n", highestPaid.ID)
-	fmt.Printf("Name: %s\n", highestPaid.Name)
-	fmt.Printf("Department: %s\n", highestPaid.Department)
-	fmt.Printf("Salary: %.2f\n", highestPaid.Salary)
+	return highestPaid, true
 }
 
 func main() {
@@ -146,7 +134,11 @@ func main() {
 	employee, found := findEmployeeByID(employees, 102)
 
 	if found {
-		fmt.Printf("Employee found: %s\n", employee.Name)
+		fmt.Println("\n----- Employee Found -----")
+		fmt.Printf("ID: %d\n", employee.ID)
+		fmt.Printf("Name: %s\n", employee.Name)
+		fmt.Printf("Department: %s\n", employee.Department)
+		fmt.Printf("Salary: %.2f\n", employee.Salary)
 	} else {
 		fmt.Println("Employee not found.")
 	}
@@ -155,23 +147,33 @@ func main() {
 	employees, success = updateEmployee(employees, 102, "IT", 60000.00)
 
 	if success {
-		fmt.Println("Employee updated successfully.")
+		fmt.Println("\nEmployee updated successfully.")
 	} else {
-		fmt.Println("Employee not found or invalid information.")
+		fmt.Println("\nEmployee not found or invalid information.")
 	}
 
 	// DELETE
 	employees, success = deleteEmployee(employees, 103)
 
 	if success {
-		fmt.Println("Employee deleted successfully.")
+		fmt.Println("\nEmployee deleted successfully.")
 	} else {
-		fmt.Println("Employee not found.")
+		fmt.Println("\nEmployee not found.")
 	}
 
 	// READ AFTER UPDATE AND DELETE
 	displayEmployee(employees)
 
 	// HIGHEST PAID EMPLOYEE
-	highestPaidEmployee(employees)
+	employee, found = highestPaidEmployee(employees)
+
+	if found {
+		fmt.Println("\n----- Highest Paid Employee -----")
+		fmt.Printf("ID: %d\n", employee.ID)
+		fmt.Printf("Name: %s\n", employee.Name)
+		fmt.Printf("Department: %s\n", employee.Department)
+		fmt.Printf("Salary: %.2f\n", employee.Salary)
+	} else {
+		fmt.Println("No employees available.")
+	}
 }
