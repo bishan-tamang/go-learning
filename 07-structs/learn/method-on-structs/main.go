@@ -9,8 +9,9 @@ import "fmt"
 
 // Normal function:
 type Student struct {
-	Name string
-	Age  int
+	Name  string
+	Age   int
+	Marks float64
 }
 
 func displayStudent(student Student) {
@@ -42,6 +43,88 @@ func (s Student) displayMethodStudent() {
 // {}						Method body
 
 // Important: The receiver connects the method to the Student struct.
+
+// 9.2 Value Receiver
+// A value receiver receives a capy of the struct.
+
+// Example:
+func (s Student) displayInfo() {
+	fmt.Println("Name:", s.Name)
+	fmt.Println("Age:", s.Age)
+
+	// Output:
+	// Name: Bishan
+	// Age: 22
+}
+
+// Here:
+// func (s Student) displayInfo()
+
+// Go passess a copy of student to the method.
+// Think of it like this:
+// student												s inside method
+// . Name: Bishan		-> Copy passed to method		. Name: Bishan
+// . Age: 22											. Age: 22
+
+// Chaning s.Age inside this method doesn't change the original struct.
+
+func (s Student) updateAge() {
+	s.Age = 21
+	fmt.Println("Chanage age: ", s.Age)
+}
+
+// 9.3 Pointer Receiver
+// A pointer receiver allows a method to modify the original struct.
+// This is one of the most important concepts in Go methods.
+// Example:
+func (s *Student) updateAges(newAges int) {
+	s.Age = newAges
+
+	// Output: 	25
+}
+
+// Notice:
+// func (s *Student) updateMarks(newAges int)
+
+// The *Student means the receivr is a pointer to a Student.
+// That means the method can modify the original struct.
+
+// Visaul explanation
+// Before calling the method
+// student												Original student updated
+// . Name: Bishan				-> updateAges(25)		// . Name: Bishan
+// . Ages: 22											// . Age: 25
+
+// Value receiver vs Pointer receiver
+// Value receiver						Pointer receiver
+// (s Student)							(s *Student)
+// Receives a copy						Receives a pointer
+// Does not modify original sturct		Can modify original struct
+// Good for read-only method			Good for modifying methods.
+
+// Remember this simple rule.
+// . Use value receivers when you only need to read data and the struct is reasonably small.
+// . Use pointer receivers when you need to modify the struct.
+// . Be consistent with receiver types accross methods of the same struct.
+
+// 9.4 Methods with	Parameters and Retrun Values
+// Methods can accept parameters and return value just like normal functionas.
+
+// Example:
+type Product struct {
+	Name  string
+	Price float64
+}
+
+func (p Product) calculateDiscount(discount float64) float64 {
+	return p.Price - (p.Price * discount / 100)
+}
+
+// Here:
+// . p Product is the receiver.
+// . discount float64 is the parameter.
+// . float64 after the paranthesses is the return type.
+
 func main() {
 	student := Student{
 		Name: "Bishan",
@@ -55,7 +138,26 @@ func main() {
 	// displayStudent(methodStudent)
 
 	// Method
-	// methodStudent.displayMethodStudent()
+	// student.displayMethodStudent()
 
 	// The method belongs to the MethodStudent type.
+
+	student.displayInfo()
+	student.updateAge()
+	fmt.Println("After update: ", student.Age) // Output: 22
+	// Why? Because we changed the copy, not the original.
+
+	fmt.Println("Before pointer receiver Age: ", student.Age)
+	student.updateAges(25)
+	fmt.Println("After pointer receiver Age: ", student.Age)
+
+	product := Product{
+		Name:  "Laptop",
+		Price: 1000,
+	}
+
+	finalPrice := product.calculateDiscount(10)
+	fmt.Println("\nFinal Price: ", finalPrice)
+	fmt.Printf("Product price: %.2f\n", product.Price)
+	// Notice that the original product price remains 1000.
 }
