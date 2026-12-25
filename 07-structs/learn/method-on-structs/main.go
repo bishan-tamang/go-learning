@@ -125,6 +125,82 @@ func (p Product) calculateDiscount(discount float64) float64 {
 // . discount float64 is the parameter.
 // . float64 after the paranthesses is the return type.
 
+// 9.5 Multiple Methods on Struct
+// You can define multiple methods for the same struct.
+// This is extermely  common in real-world applications.
+
+// Example:
+type Students struct {
+	ID    int
+	Name  string
+	Marks float64
+}
+
+// Display student infromation
+func (s Students) displayStudentInfo() {
+	fmt.Printf("\nID: %d | Name: %s | Marks: %.2f\n", s.ID, s.Name, s.Marks)
+}
+
+// Check wheather the student passed.
+func (s Students) isPassed() bool {
+	return s.Marks >= 40
+}
+
+// Update student marks.
+func (s *Students) updateMark(marks float64) {
+	s.Marks = marks
+}
+
+// Output:
+// ID: 101 | Name: Bishan | Marks: 85.00
+// Passed: true
+// ID: 101 | Name: Bishan | Marks: 95.00
+
+// Notice how each method has a seperate resonsibility:
+// . displayStudentInfo() -> Display infromation.
+// . isPassed() -> Checks students status.
+// . updateMark() -> Updates students marks.
+
+// This makes your code easier to organize and maintain.
+
+// 9.6 Calling One method from Another method.
+// A method can call another method belonging to the same struct.
+
+// Example:
+type Rectangle struct {
+	Width  float64
+	Height float64
+}
+
+func (r Rectangle) area() float64 {
+	return r.Width * r.Height
+}
+
+func (r Rectangle) displayArea() {
+	fmt.Println("Area: ", r.area())
+}
+
+// Output: Area: 50
+
+// Here:
+// fmt.Println("Area: ", r.area())
+
+// The displayArea() method calls the area() method using the same receiver.
+// This is useful for avoiding duplicate logic.
+
+// 9.7 Important Rules to Remember
+// Rule								 	Exaplanation
+// Methods have receivers				A receiver connects a method to a type
+// Methods can have parameters			Just like normal function
+// Methods can retrun values			Including mutltiple values
+// Value receiver						Work with copies
+// Pointer receiver						Can modify oriiginal values
+// Mutltiple methods					One struct can have many methods
+// 	Method calls						Use variable.methodName()
+
+// One more important distinction: Methods are not limited to structs. Go allows methods an other defined types too, provided receiver type is
+// defined in the same package.
+
 func main() {
 	student := Student{
 		Name: "Bishan",
@@ -160,4 +236,23 @@ func main() {
 	fmt.Println("\nFinal Price: ", finalPrice)
 	fmt.Printf("Product price: %.2f\n", product.Price)
 	// Notice that the original product price remains 1000.
+
+	students := Students{
+		ID:    1,
+		Name:  "Ram",
+		Marks: 85,
+	}
+
+	students.displayStudentInfo()
+	fmt.Println("Passed: ", students.isPassed())
+	students.updateMark(95)
+	students.displayStudentInfo()
+
+	rectangle := Rectangle{
+		Width:  10,
+		Height: 5,
+	}
+
+	rectangle.area()
+	rectangle.displayArea()
 }
