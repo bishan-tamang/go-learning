@@ -4,7 +4,7 @@ import "fmt"
 
 // Lesson - 1 ---- Introduction to Methods
 // 1. What is method?
-// A method is a function associated with a particular type through a receiver.
+// A method is a function with a receiver that associates it with a particular type.
 // In simple English, a method defines something a particular type of value can do.
 
 // Imagine a bank account.
@@ -46,6 +46,27 @@ func (r Rectangle) area() int {
 // func (receiver Type) methodName(parameters) ReturnType {
 // 	// Method body
 // }
+
+// Method calling syntax
+// variableName.MethodName(argument)
+
+// VariablName means the name of the variable that holds a value of the receiver type.
+// type Product struct {
+//     Name  string
+//     Price int
+// }
+
+// func (p Product) DiscountedPrice(discount int) int {
+//     return p.Price - discount
+// }
+
+// You create a variable:
+// product := Product{
+//     Name:  "Laptop",
+//     Price: 1000,
+// }
+
+// Here product is the variable name, and its type is Product.
 
 // let's break down our example.
 func (r Rectangle) perimeter() int {
@@ -126,6 +147,31 @@ func (u User) Greet() {
 
 // Rule 5 -- You can declare methods on eligible types defined in your own package.
 // Go also supports methods on user-defined types based on integers, strings, slices and other types. We'll explore these later.
+
+// 8. How the method executes
+// Your variable
+// product
+// . Name = Laptop
+// . Price = 1000
+
+//										Method call
+//										product.DiscountPrice(100)
+
+// Receiver receivers a copy
+// p Product
+// . Name = Laptop
+// . Price = 1000
+
+//										Parameter receives the argument
+//										discount = 100
+
+// Method executes
+// return p.Price - discount
+// 1000 - 100 = 900
+
+//									900
+//									finalPrice
+//									Returned value
 
 func main() {
 	r := Rectangle{
